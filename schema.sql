@@ -1,0 +1,43 @@
+-- Database Initialization Script for LifeNote
+-- Character Set: utf8mb4
+
+CREATE DATABASE IF NOT EXISTS lifenote CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE lifenote;
+
+-- 1. Users Table
+CREATE TABLE IF NOT EXISTS users (
+    id CHAR(36) NOT NULL PRIMARY KEY COMMENT 'UUID',
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE,
+    language_preference VARCHAR(10) DEFAULT 'zh_CN',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2. Expenses Table
+CREATE TABLE IF NOT EXISTS expenses (
+    id CHAR(36) NOT NULL PRIMARY KEY COMMENT 'UUID',
+    user_id CHAR(36) NOT NULL,
+    amount DECIMAL(10, 2) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    description VARCHAR(255),
+    record_date DATE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_expenses_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 3. Plans Table
+CREATE TABLE IF NOT EXISTS plans (
+    id CHAR(36) NOT NULL PRIMARY KEY COMMENT 'UUID',
+    user_id CHAR(36) NOT NULL,
+    title VARCHAR(100) NOT NULL,
+    details TEXT COMMENT 'Long text description',
+    due_date DATETIME,
+    priority ENUM('HIGH', 'MEDIUM', 'LOW') NOT NULL DEFAULT 'MEDIUM',
+    status ENUM('PENDING', 'COMPLETED') NOT NULL DEFAULT 'PENDING',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_plans_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

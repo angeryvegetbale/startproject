@@ -1,0 +1,57 @@
+### Global Variables
+@host = http://localhost:8080
+
+### 1. Register User
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "demo_user",
+  "email": "demo@example.com",
+  "password": "securePassword123"
+}
+
+### 2. Login User
+# @name login
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "demo_user",
+  "password": "securePassword123"
+}
+
+### Store Token
+@authToken = {{login.response.body.accessToken}}
+
+### 3. Add Expense (Protected)
+POST {{host}}/api/expenses
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "amount": 42.50,
+  "category": "Food",
+  "description": "Lunch at Cafe",
+  "recordDate": "2023-10-27"
+}
+
+### 4. Get Expenses (Protected)
+GET {{host}}/api/expenses
+Authorization: Bearer {{authToken}}
+
+### 5. Add Plan (Protected)
+POST {{host}}/api/plans
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "title": "Complete Project",
+  "details": "Finish the backend implementation including tests.",
+  "dueDate": "2023-11-01T10:00:00",
+  "priority": "HIGH"
+}
+
+### 6. Get Plans (Protected)
+GET {{host}}/api/plans
+Authorization: Bearer {{authToken}}

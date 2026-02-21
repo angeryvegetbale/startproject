@@ -1,0 +1,125 @@
+产品需求文档 (PRD): LifeNote 生活手记
+1. 项目概述 (Project Overview)
+项目名称：LifeNote (生活手记)
+
+项目愿景：打造一款极简的个人生活管理工具，将“资金管理（记账）”与“时间管理（计划）”合二为一，帮助用户更自律地生活。
+
+目标用户：大学生及职场新人，需要轻量级、无广告、且能在手机端流畅使用的 Web 应用。
+
+核心价值：
+
+极速记录：在 3 步以内完成记账或新建待办。
+
+数据直观：一眼看清“钱花哪了”和“今天该做什么”。
+
+2. 功能模块详情 (Functional Requirements)
+模块 A：仪表盘 (Dashboard/Home)
+功能描述：应用的主入口，展示核心状态。
+
+包含元素：
+
+问候语：根据时间显示（如“早上好，赵同学”）。
+
+财务概览卡片：显示本月总支出金额、今日支出金额。
+
+待办概览卡片：显示“今日剩余待办数”及高优先级任务的第一条。
+
+快速操作按钮 (FAB)：悬浮按钮，点击后弹出“记一笔”或“加计划”选项。
+
+模块 B：记账系统 (Expense Tracker)
+用户故事 (User Story)：作为一个用户，我想要记录每一笔消费，以便月底复盘。
+
+详细功能（所有输入功能都支持ai智能识别，ai模型就用我的Gemini）：
+
+新增记录：
+
+输入金额 (必填, 数字键盘)。
+
+选择分类 (预设：餐饮、交通、购物、娱乐、学习、医疗)。
+
+选择日期 (默认今日)。
+
+备注 (选填)。
+
+账单列表：
+
+按日期倒序排列（最近的在最上面）。
+
+每日头部显示该日总支出。
+
+统计图表：
+
+显示本月支出类别的饼图 (Pie Chart)。
+
+模块 C：计划系统 (Planner/Todo)
+用户故事 (User Story)：作为一个用户，我想要列出学习和生活计划，打钩完成，获得成就感。
+
+详细功能（所有输入功能都支持ai智能识别，ai模型就用我的Gemini）：
+
+新增任务：
+
+任务标题 (必填)。
+
+截止时间 (选填)。
+
+优先级 (高/中/低，用颜色区分)。
+
+任务列表：
+
+分为两个标签页 (Tabs)：进行中 (Active) / 已完成 (Completed)。
+
+支持点击复选框 (Checkbox) 完成任务，任务会有删除线动画，并移动到“已完成”列表。
+
+支持左滑删除任务。
+
+3. 数据结构设计 (Data Schema)
+给 AI 看这一部分，它能瞬间生成正确的数据库或 TypeScript 接口定义。
+
+Type: Expense (支出)
+
+TypeScript
+interface Expense {
+  id: string;          // 唯一标识符
+  amount: number;      // 金额
+  category: string;    // 分类 (e.g., 'Food', 'Transport')
+  date: string;        // ISO 日期格式
+  note?: string;       // 备注
+  createdAt: number;   // 创建时间戳
+}
+Type: Plan (计划)
+
+TypeScript
+interface Plan {
+  id: string;          // 唯一标识符
+  title: string;       // 任务内容
+  isCompleted: boolean;// 是否完成
+  dueDate?: string;    // 截止日期
+  priority: 'High' | 'Medium' | 'Low'; // 优先级
+}
+4. 非功能性需求 (Non-Functional Requirements)
+UI/UX 风格：
+
+Mobile First：优先适配移动端浏览器（模拟 App 体验）。
+
+设计语言：Shadcn UI / Tailwind CSS。风格模仿 iOS 原生应用，大圆角、毛玻璃效果、清晰的层级。
+
+深色模式：支持根据系统设置自动切换深色/浅色主题。
+
+数据持久化：
+
+MVP 阶段：使用浏览器 localStorage 存储，保证刷新页面数据不丢失。
+
+扩展性：代码需封装数据层 (Service Layer)，以便未来替换为 Java Spring Boot 后端接口。
+
+5. 技术栈建议 (Tech Stack)
+前端框架：Next.js 14 (App Router)
+
+语言：TypeScript (强制类型，减少 Bug)
+
+样式库：Tailwind CSS
+
+组件库：Shadcn/UI (基于 Radix UI)
+
+图标库：Lucide React
+
+图表库：Recharts (用于画记账饼图)
